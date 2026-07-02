@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saare Ehitus — Kuressaare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #1C2228;
+    --concrete: #E8E6E1;
+    --safety-orange: #D9622B;
+    --rust-dark: #4A4640;
+    --concrete-deep: #DAD7CF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--concrete);
+    color: var(--steel);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--steel);
+    border-bottom: 4px solid var(--safety-orange);
+  }
+  nav .wrap {
+    display: flex; justify-content: space-between; align-items: center; height: 80px;
+  }
+  .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--concrete);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--safety-orange); }
+  .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+  .nav-links a { color: var(--concrete); opacity: 0.75; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--safety-orange); color: var(--steel);
+    padding: 12px 24px; font-size: 14px; font-weight: 700; text-transform: uppercase;
+  }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding-top: 80px; background: var(--steel); color: var(--concrete);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 6px;
+    background: repeating-linear-gradient(45deg, var(--safety-orange) 0 20px, var(--steel) 20px 40px);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+  .tag-strip {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(217,98,43,0.15); border: 1px solid var(--safety-orange);
+    color: var(--safety-orange); padding: 8px 16px; font-size: 13px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5.6vw, 62px); line-height: 1.08; margin-bottom: 22px; font-weight: 700;
+  }
+  .hero h1 .accent { color: var(--safety-orange); }
+  .hero p { font-size: 17px; opacity: 0.8; max-width: 440px; margin-bottom: 30px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--safety-orange); color: var(--steel);
+    padding: 16px 30px; font-weight: 700; font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.03em; display: inline-block;
+  }
+  .btn-secondary {
+    border: 2px solid var(--concrete); color: var(--concrete);
+    padding: 14px 28px; font-weight: 700; font-size: 14px; text-transform: uppercase;
+    display: inline-block;
+  }
+  .hero-visual {
+    aspect-ratio: 4/5; background: linear-gradient(160deg, var(--rust-dark), var(--steel) 140%);
+    border: 2px solid var(--safety-orange); position: relative;
+  }
+  .stat-card {
+    position: absolute; bottom: -24px; left: -24px;
+    background: var(--concrete); color: var(--steel);
+    padding: 20px 24px; box-shadow: 8px 8px 0 var(--safety-orange);
+  }
+  .stat-card .num { font-family: 'Oswald', sans-serif; font-size: 32px; font-weight: 700; color: var(--safety-orange); }
+  .stat-card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { aspect-ratio: 16/10; order: -1; margin-bottom: 40px; }
+  }
+
+  .section-label {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--safety-orange); margin-bottom: 12px;
+  }
+
+  /* SERVICES */
+  .services { padding: 110px 0; }
+  .services h2 { font-size: clamp(28px, 4vw, 40px); max-width: 560px; margin-bottom: 48px; font-weight: 700; }
+  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--rust-dark); }
+  .service-card { background: var(--concrete); padding: 36px 26px; }
+  .service-card .num-tag {
+    font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700;
+    color: var(--safety-orange); margin-bottom: 16px;
+  }
+  .service-card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
+  .service-card p { font-size: 13.5px; opacity: 0.7; }
+  @media (max-width: 900px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .service-grid { grid-template-columns: 1fr; } }
+
+  /* PROCESS */
+  .process { padding: 100px 0; background: var(--concrete-deep); }
+  .process h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 48px; font-weight: 700; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .step .step-num {
+    font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700;
+    color: var(--safety-orange); opacity: 0.4; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 8px; font-weight: 600; }
+  .step p { font-size: 13.5px; opacity: 0.7; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+
+  /* PROJECTS */
+  .projects { padding: 100px 0; }
+  .projects h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 44px; font-weight: 700; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .project-tile {
+    aspect-ratio: 1; background: linear-gradient(135deg, var(--rust-dark), var(--concrete-deep) 130%);
+    position: relative; display: flex; align-items: flex-end; padding: 18px;
+  }
+  .project-tile span {
+    background: var(--steel); color: var(--concrete); font-size: 12px; font-weight: 600;
+    padding: 6px 12px; text-transform: uppercase;
+  }
+  @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* CONTACT */
+  .contact { padding: 100px 0 110px; background: var(--steel); color: var(--concrete); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 18px; font-weight: 700; }
+  .contact p { opacity: 0.75; margin-bottom: 26px; font-size: 16px; }
+  .contact-detail { margin-bottom: 16px; font-size: 15px; }
+  .contact-detail strong {
+    display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+    opacity: 0.5; margin-bottom: 4px; color: var(--safety-orange); font-weight: 700;
+  }
+  .map-placeholder {
+    background: rgba(232,230,225,0.06); border: 2px solid var(--safety-orange);
+    aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; opacity: 0.6;
+  }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  footer {
+    background: var(--steel); color: var(--concrete); opacity: 0.5;
+    text-align: center; font-size: 13px; padding: 24px 0 40px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Saare<span>Ehitus</span></div>
+    <div class="nav-links">
+      <a href="#teenused">Teenused</a>
+      <a href="#protsess">Protsess</a>
+      <a href="#tood">Tööd</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="nav-cta">Küsi pakkumist</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag-strip">★ Saaremaal alates 2012</div>
+      <h1>Ehitame kindlalt.<br>Ei <span class="accent">lubaduste</span><br>peal, vaid tulemuste.</h1>
+      <p>Remont, ehitus ja renoveerimine Saaremaal — alates väikestest parandustest kuni täismaja ehituseni.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Küsi tasuta hinnapakkumist</a>
+        <a href="#tood" class="btn-secondary">Vaata töid</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <div class="num">120+</div>
+        <div class="label">valminud projekti</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="teenused">
+  <div class="wrap">
+    <div class="section-label">Teenused</div>
+    <h2>Kõik ehitustööd, ühest kohast.</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="num-tag">01</div>
+        <h3>Remonditööd</h3>
+        <p>Vannitoad, köögid, põrandad — väikesest parandusest täisremondini.</p>
+      </div>
+      <div class="service-card">
+        <div class="num-tag">02</div>
+        <h3>Ehitustööd</h3>
+        <p>Uusehitised, juurdeehitised, abihooned.</p>
+      </div>
+      <div class="service-card">
+        <div class="num-tag">03</div>
+        <h3>Katusetööd</h3>
+        <p>Katuse vahetus, parandus ja hooldus.</p>
+      </div>
+      <div class="service-card">
+        <div class="num-tag">04</div>
+        <h3>Välistööd</h3>
+        <p>Terrassid, piirded, hoovi rajatised.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="protsess">
+  <div class="wrap">
+    <div class="section-label">Protsess</div>
+    <h2>Lihtne, aus, neljas etapis.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Kontakt</h3>
+        <p>Helistad või kirjutad, kirjeldad, mida vajad.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Vaatlus</h3>
+        <p>Käime kohapeal, vaatame olukorra üle.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Pakkumine</h3>
+        <p>Saad selge hinna ja ajakava, kirjalikult.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Teostus</h3>
+        <p>Teeme tööd valmis kokkulepitud ajaks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="tood">
+  <div class="wrap">
+    <div class="section-label">Valminud tööd</div>
+    <h2>Mõned viimased projektid.</h2>
+    <div class="project-grid">
+      <div class="project-tile"><span>Vannitoa remont</span></div>
+      <div class="project-tile"><span>Suvila ehitus</span></div>
+      <div class="project-tile"><span>Katusevahetus</span></div>
+      <div class="project-tile"><span>Terrass</span></div>
+      <div class="project-tile"><span>Köögirenoveerimine</span></div>
+      <div class="project-tile"><span>Garaaž</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-label">Kontakt</div>
+      <h2>Küsi tasuta hinnapakkumist.</h2>
+      <p>Vastame tavaliselt 24 tunni jooksul. Esimene vaatlus ja hinnapakkumine on tasuta.</p>
+      <div class="contact-detail">
+        <strong>Telefon</strong>
+        +372 5555 9876
+      </div>
+      <div class="contact-detail">
+        <strong>Piirkond</strong>
+        Kuressaare ja kogu Saaremaa
+      </div>
+      <div class="contact-detail">
+        <strong>Töötame</strong>
+        E–R 8.00–17.00
+      </div>
+    </div>
+    <div class="map-placeholder">Tegevuspiirkond — Saaremaa</div>
+  </div>
+</section>
+
+<footer>
+  Saare Ehitus · Näidisveebileht
+</footer>
+
+</body>
+</html>
